@@ -1,4 +1,4 @@
-name: MaxScript static checks
+name: Custom MaxScript Static Checks
 
 on:
   push:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate release files
+    name: Validate release files with custom rules
     runs-on: windows-latest
     timeout-minutes: 5
 

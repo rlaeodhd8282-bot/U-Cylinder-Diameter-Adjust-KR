@@ -32,6 +32,12 @@
 
 현재 시험 배포본은 설치형 매크로가 아니므로 매 실행 시 스크립트를 직접 실행합니다.
 
+### 다운로드 파일 구분
+
+- 일반 사용자는 GitHub Releases의 **Assets**에 첨부된 `U_CylinderDiameterAdjust_KR_v0_2_0_Beta.ms` 파일을 내려받으십시오.
+- GitHub가 자동 제공하는 `Source code (zip)`과 `Source code (tar.gz)`는 개발자용 저장소 사본입니다. 실행에 필요하지 않은 `.github`, `tools`, `docs` 파일도 포함됩니다.
+- `.github`의 워크플로와 `tools`의 검사 스크립트는 배포 전 점검용이며, 3ds Max에 설치하거나 실행할 필요가 없습니다.
+
 ## 사용 방법
 
 ### 지름 측정
@@ -60,9 +66,9 @@
 
 3ds Max 2023 배치 테스트에서 16개 버텍스 원통 링의 지름을 `20.0`에서 `30.0`으로 변경했습니다. 불완전 링, 비정상 Scale, Modifier Stack 차단도 통과했습니다. 자세한 내용은 [테스트 보고서](docs/TEST_REPORT.md)를 참고하십시오.
 
-## 자동 검사
+## 사용자 정의 자동 검사
 
-Push 또는 Pull Request가 생성되면 GitHub Actions가 다음 항목을 자동 검사합니다.
+Push 또는 Pull Request가 생성되면 GitHub Actions에서 이 저장소 전용 검사 스크립트를 실행해 다음 항목을 자동 점검합니다.
 
 - UTF-8 인코딩과 손상 문자
 - 괄호, 대괄호, 중괄호, 문자열, 블록 주석의 기본 구조
@@ -79,7 +85,7 @@ Push 또는 Pull Request가 생성되면 GitHub Actions가 다음 항목을 자�
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./tools/Test-MaxScriptRelease.ps1
 ```
 
-이 검사는 3ds Max 문법 전체와 실제 모델 편집 결과를 보증하지 않습니다. 배포 전 3ds Max 2023 실행 테스트는 별도로 진행해야 합니다.
+이 검사는 GitHub Actions에서 실행되는 사용자 정의 기본 안전망이며 GitHub 또는 Autodesk의 공식 인증 검사가 아닙니다. 3ds Max 문법 전체와 실제 모델 편집 결과도 보증하지 않으므로, 배포 전 3ds Max 2023 실행 테스트는 별도로 진행해야 합니다.
 
 ## 피드백 작성 항목
 
