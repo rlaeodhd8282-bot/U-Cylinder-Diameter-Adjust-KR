@@ -1,0 +1,7 @@
+*.log
+*.zip
+*.mzp
+Thumbs.db
+.DS_Store
+GITHUB_RELEASE_DRAFT.md
+src/U_CylinderDiameterAdjust_KR.ms
