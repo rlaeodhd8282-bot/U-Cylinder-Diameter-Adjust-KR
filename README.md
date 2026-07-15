@@ -60,6 +60,27 @@
 
 3ds Max 2023 배치 테스트에서 16개 버텍스 원통 링의 지름을 `20.0`에서 `30.0`으로 변경했습니다. 불완전 링, 비정상 Scale, Modifier Stack 차단도 통과했습니다. 자세한 내용은 [테스트 보고서](docs/TEST_REPORT.md)를 참고하십시오.
 
+## 자동 검사
+
+Push 또는 Pull Request가 생성되면 GitHub Actions가 다음 항목을 자동 검사합니다.
+
+- UTF-8 인코딩과 손상 문자
+- 괄호, 대괄호, 중괄호, 문자열, 블록 주석의 기본 구조
+- 버전 상수와 파일 헤더 버전 일치 여부
+- 3ds Max 2023 대상 표기
+- 로컬 절대 경로와 사설 네트워크 주소
+- 토큰, 비밀키와 내부 프로젝트 식별자 형태
+- 외부 프로세스, 파일 삭제 및 씬 저장·로드 등 검토가 필요한 MaxScript API
+- 이전 버전의 `HOTFIX` 주석 잔존 여부
+
+로컬에서도 저장소 루트에서 다음 명령으로 동일한 검사를 실행할 수 있습니다.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./tools/Test-MaxScriptRelease.ps1
+```
+
+이 검사는 3ds Max 문법 전체와 실제 모델 편집 결과를 보증하지 않습니다. 배포 전 3ds Max 2023 실행 테스트는 별도로 진행해야 합니다.
+
 ## 피드백 작성 항목
 
 - 3ds Max 버전

@@ -3,7 +3,7 @@
 ## 대상
 
 - 파일: `U_CylinderDiameterAdjust_KR_v0_2_0_Beta.ms`
-- 기준 원본: `E:/U_Script/U_CylinderDiameterAdjust_KR.ms` (변경 없음)
+- 기준 원본: `U_CylinderDiameterAdjust_KR.ms` (개발 원본 변경 없음)
 - 시험 배포 패키지: `v0.2.0-beta`
 - 테스트 날짜: 2026-07-15
 
